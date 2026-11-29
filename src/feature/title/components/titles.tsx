@@ -1,5 +1,5 @@
 import { Title } from '../../../types';
-import { SupabaseSessionContext } from '../../supabase';
+import { NeonSessionContext } from '../../neon';
 import { fetchTitles } from '../api';
 
 import { For, Show, createMemo, useContext, Loading, Errored } from 'solid-js';
@@ -48,7 +48,7 @@ function Main() {
 }
 
 export function Titles() {
-  const session = useContext(SupabaseSessionContext);
+  const session = useContext(NeonSessionContext);
 
   return (
     <Show when={session()}>

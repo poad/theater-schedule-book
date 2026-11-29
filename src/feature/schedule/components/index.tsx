@@ -1,8 +1,8 @@
 import { DateView } from '../../../feature/date-view';
 import { ShowTitle } from '../../../types';
 import { useMutation } from '../../mutations';
+import { NeonSessionContext } from '../../neon';
 import { useShows } from '../../show';
-import { SupabaseSessionContext } from '../../supabase';
 import { CancelButton, SkippedButton, ViewedButton } from '../../ui/Buttons';
 
 import { For, Show, createMemo, useContext, refresh, Loading, Errored } from 'solid-js';
@@ -181,7 +181,7 @@ function Main(props: MainProps) {
 }
 
 export function Schedules(props: { currentMonthOnly?: boolean; year?: number; month?: number }) {
-  const session = useContext(SupabaseSessionContext);
+  const session = useContext(NeonSessionContext);
   return (
     <Show when={session()}>
       <Main

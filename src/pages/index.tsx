@@ -1,5 +1,5 @@
+import { NeonSessionContext } from '../feature/neon';
 import { Schedules } from '../feature/schedule';
-import { SupabaseSessionContext } from '../feature/supabase';
 import { Header } from '../feature/ui';
 
 import { createSignal, Show, useContext } from 'solid-js';
@@ -8,7 +8,7 @@ export default function Index() {
   const now = new Date();
   const [year, setYear] = createSignal(now.getFullYear());
   const [month, setMonth] = createSignal(now.getMonth());
-  const session = useContext(SupabaseSessionContext);
+  const session = useContext(NeonSessionContext);
 
   const goPrevMonth = () => {
     if (month() === 0) {

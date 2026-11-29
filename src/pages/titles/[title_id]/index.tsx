@@ -1,7 +1,7 @@
 import { DateView } from '../../../feature/date-view';
 import { useMutation } from '../../../feature/mutations';
+import { NeonSessionContext } from '../../../feature/neon';
 import { InputBox } from '../../../feature/show';
-import { SupabaseSessionContext } from '../../../feature/supabase';
 import { fetchTheaters } from '../../../feature/theater';
 import { useTitle } from '../../../feature/title';
 import { ErrorAlert, FadeLoader, ThroughableLine, Tooltip } from '../../../feature/ui';
@@ -22,7 +22,7 @@ import {
 } from 'solid-js';
 
 function Main(props: { id: string; shows?: ShowData[]; refetch: () => void }) {
-  const session = useContext(SupabaseSessionContext);
+  const session = useContext(NeonSessionContext);
 
   const theaters = createMemo(() => fetchTheaters());
   const mutations = useMutation();

@@ -7,8 +7,9 @@ import solidPlugin from '@solidjs/vite-plugin';
 import { defineConfig, Plugin } from 'vite';
 import pages from 'vite-plugin-pages';
 
-const solidV1Shim = path.resolve(__dirname, 'src/compat/solid-v1-shim.ts');
-const solidWebShim = path.resolve(__dirname, 'src/compat/solid-web-shim.ts');
+const projectRoot = import.meta.dirname;
+const solidV1Shim = path.resolve(projectRoot, 'src/compat/solid-v1-shim.ts');
+const solidWebShim = path.resolve(projectRoot, 'src/compat/solid-web-shim.ts');
 
 // node_modules 内のサードパーティ製パッケージが solid-js v1.x 用エクスポート
 // (mergeProps, on, onMount, batch, splitProps) や @solidjs/web の use を参照する
@@ -27,6 +28,7 @@ const solidCompatPlugin: Plugin = {
 };
 
 export default defineConfig({
+  envDir: projectRoot,
   plugins: [
     pages({
       extensions: ['tsx', 'jsx'],

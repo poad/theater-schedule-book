@@ -1,7 +1,6 @@
 import { Actor, Show, Theater, Title } from '../../types';
-import { SupabaseSessionContext, supabase } from '../supabase';
+import { neon, NeonSessionContext } from '../neon';
 
-import { PostgrestError } from '@supabase/supabase-js';
 import { useContext } from 'solid-js';
 
 interface AddTitleProps {
@@ -20,27 +19,33 @@ interface AddShowProps {
   onSuccess?: () => void;
 }
 
-type Result = { error?: Error } | undefined;
+interface Result<T = never> {
+  data?: T;
+  error?: Error;
+}
 
 export function useMutation() {
-  const session = useContext(SupabaseSessionContext);
+  const session = useContext(NeonSessionContext);
 
-  const addTitle = async ({ name, year, url, onSuccess }: AddTitleProps): Promise<Result> => {
+  const addTitle = async ({
+    name,
+    year,
+    url,
+    onSuccess,
+  }: AddTitleProps): Promise<Result<Title>> => {
     if (!session()) {
       return { error: new Error('uninitialized') };
     }
-    return await supabase
+
+    const { data, error } = await neon
       .from('titles')
       .insert([{ name, year, url }])
       .select()
-      .single<Title>()
-      .then(({ data, error }: { data: Title | null; error: PostgrestError | null }) => {
-        if (error) {
-          return { error: new Error(error.message) };
-        }
-        onSuccess?.(data);
-        return { data };
-      });
+      .single<Title>();
+    if (error) return { error: new Error(error.message) };
+
+    onSuccess?.(data);
+    return { data };
   };
 
   const addTheater = async ({
@@ -49,23 +54,20 @@ export function useMutation() {
   }: {
     name: string;
     onSuccess?: (theater: Theater | null) => void;
-  }): Promise<Result> => {
+  }): Promise<Result<Theater>> => {
     if (!session()) {
       return { error: new Error('uninitialized') };
     }
-    return await supabase
-      ?.from('theaters')
+
+    const { data, error } = await neon
+      .from('theaters')
       .insert([{ name }])
       .select()
-      .single<Theater>()
-      .then(({ data, error }: { data: Theater | null; error: PostgrestError | null }) => {
-        if (error) {
-          return { error: new Error(error.message) };
-        }
+      .single<Theater>();
+    if (error) return { error: new Error(error.message) };
 
-        onSuccess?.(data);
-        return {};
-      });
+    onSuccess?.(data);
+    return { data };
   };
 
   const addShow = async ({
@@ -75,52 +77,30 @@ export function useMutation() {
     canceled,
     theaterId,
     onSuccess,
-  }: AddShowProps): Promise<{ data?: Show; error?: Error } | undefined> => {
+  }: AddShowProps): Promise<Result<Show>> => {
     if (!session()) {
       return { error: new Error('uninitialized') };
     }
 
-    return await supabase
-      ?.from('shows')
-      .insert([
-        {
-          show_date: showDate.getTime(),
-          viewed: viewed,
-          canceled: canceled,
-        },
-      ])
+    const { data: newEntity, error } = await neon
+      .from('shows')
+      .insert([{ show_date: showDate.getTime(), viewed, canceled }])
       .select()
-      .single<Show>()
-      .then(
-        async ({ data: newEntity, error }: { data: Show | null; error: PostgrestError | null }) => {
-          if (error) {
-            return { error: new Error(error.message) };
-          }
+      .single<Show>();
+    if (error) return { error: new Error(error.message) };
 
-          if (newEntity) {
-            await supabase
-              .from('shows_theater')
-              .insert([{ show_id: newEntity.id, theater_id: theaterId }])
-              .then(async ({ error }: { error: PostgrestError | null }) => {
-                if (error) {
-                  return { error: new Error(error.message) };
-                }
+    const { error: theaterError } = await neon
+      .from('shows_theater')
+      .insert([{ show_id: newEntity.id, theater_id: theaterId }]);
+    if (theaterError) return { error: new Error(theaterError.message) };
 
-                await supabase
-                  .from('titles_shows')
-                  .insert([{ title_id: titleId, show_id: newEntity.id }])
-                  .then(({ error }: { error: PostgrestError | null }) => {
-                    if (error) {
-                      return { error: new Error(error.message) };
-                    }
+    const { error: titleError } = await neon
+      .from('titles_shows')
+      .insert([{ title_id: titleId, show_id: newEntity.id }]);
+    if (titleError) return { error: new Error(titleError.message) };
 
-                    onSuccess?.();
-                  });
-              });
-          }
-          return {};
-        },
-      );
+    onSuccess?.();
+    return { data: newEntity };
   };
 
   const updateShowViewed = async ({
@@ -136,18 +116,15 @@ export function useMutation() {
       return { error: new Error('uninitialized') };
     }
 
-    await supabase
-      ?.from('shows')
+    const { error } = await neon
+      .from('shows')
       .update({ viewed: status })
       .match({ id })
       .select()
-      .maybeSingle()
-      .then(({ error }: { error: PostgrestError | null }) => {
-        if (error) {
-          return { error: new Error(error.message) };
-        }
-        onSuccess?.();
-      });
+      .maybeSingle();
+    if (error) return { error: new Error(error.message) };
+
+    onSuccess?.();
     return {};
   };
 
@@ -164,18 +141,15 @@ export function useMutation() {
       return { error: new Error('uninitialized') };
     }
 
-    await supabase
-      ?.from('shows')
+    const { error } = await neon
+      .from('shows')
       .update({ canceled: status })
       .match({ id })
       .select()
-      .maybeSingle()
-      .then(({ error }: { error: PostgrestError | null }) => {
-        if (error) {
-          return { error: new Error(error.message) };
-        }
-        onSuccess?.();
-      });
+      .maybeSingle();
+    if (error) return { error: new Error(error.message) };
+
+    onSuccess?.();
     return {};
   };
 
@@ -192,18 +166,15 @@ export function useMutation() {
       return { error: new Error('uninitialized') };
     }
 
-    await supabase
-      ?.from('shows')
+    const { error } = await neon
+      .from('shows')
       .update({ skipped })
       .match({ id })
       .select()
-      .maybeSingle()
-      .then(({ error }: { error: PostgrestError | null }) => {
-        if (error) {
-          return { error: new Error(error.message) };
-        }
-        onSuccess?.();
-      });
+      .maybeSingle();
+    if (error) return { error: new Error(error.message) };
+
+    onSuccess?.();
     return {};
   };
 
@@ -213,23 +184,16 @@ export function useMutation() {
   }: {
     name: string;
     onSuccess?: (actor: Actor | null) => void;
-  }): Promise<Result> => {
+  }): Promise<Result<Actor>> => {
     if (!session()) {
       return { error: new Error('uninitialized') };
     }
-    return supabase
-      ?.from('actors')
-      .insert([{ name }])
-      .select()
-      .single<Actor>()
-      .then(({ data, error }: { data: Actor | null; error: PostgrestError | null }) => {
-        if (error) {
-          return { error: new Error(error.message) };
-        }
 
-        onSuccess?.(data);
-        return {};
-      });
+    const { data, error } = await neon.from('actors').insert([{ name }]).select().single<Actor>();
+    if (error) return { error: new Error(error.message) };
+
+    onSuccess?.(data);
+    return { data };
   };
 
   const delShow = async ({
@@ -243,42 +207,31 @@ export function useMutation() {
       return { error: new Error('uninitialized') };
     }
 
-    await supabase
-      ?.from('titles_shows')
+    const { error: titleError } = await neon
+      .from('titles_shows')
       .delete()
       .match({ show_id: id })
       .select()
-      .maybeSingle()
-      .then(async ({ error }: { error: PostgrestError | null }) => {
-        if (error) {
-          return { error: new Error(error.message) };
-        }
+      .maybeSingle();
+    if (titleError) return { error: new Error(titleError.message) };
 
-        await supabase
-          .from('shows_theater')
-          .delete()
-          .match({ show_id: id })
-          .select()
-          .maybeSingle()
-          .then(async ({ error }: { error: PostgrestError | null }) => {
-            if (error) {
-              return { error: new Error(error.message) };
-            }
-            await supabase
-              .from('shows')
-              .delete()
-              .match({ id })
-              .select()
-              .maybeSingle()
-              .then(({ error }: { error: PostgrestError | null }) => {
-                if (error) {
-                  return { error: new Error(error.message) };
-                }
+    const { error: theaterError } = await neon
+      .from('shows_theater')
+      .delete()
+      .match({ show_id: id })
+      .select()
+      .maybeSingle();
+    if (theaterError) return { error: new Error(theaterError.message) };
 
-                onSuccess?.();
-              });
-          });
-      });
+    const { error: showError } = await neon
+      .from('shows')
+      .delete()
+      .match({ id })
+      .select()
+      .maybeSingle();
+    if (showError) return { error: new Error(showError.message) };
+
+    onSuccess?.();
     return {};
   };
 

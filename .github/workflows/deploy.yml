@@ -38,12 +38,14 @@ jobs:
 
       - name: Prepare build
         env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_NEON_AUTH_URL: ${{ vars.VITE_NEON_AUTH_URL }}
+          VITE_NEON_DATA_API_URL: ${{ vars.VITE_NEON_DATA_API_URL }}
         run: |
+          test -n "$VITE_NEON_AUTH_URL" || { echo "VITE_NEON_AUTH_URL is required" >&2; exit 1; }
+          test -n "$VITE_NEON_DATA_API_URL" || { echo "VITE_NEON_DATA_API_URL is required" >&2; exit 1; }
           touch .env.local
-          echo "VITE_SUPABASE_URL=${VITE_SUPABASE_URL}" >> .env.local
-          echo "VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}" >> .env.local
+          echo "VITE_NEON_AUTH_URL=${VITE_NEON_AUTH_URL}" >> .env.local
+          echo "VITE_NEON_DATA_API_URL=${VITE_NEON_DATA_API_URL}" >> .env.local
 
       - name: Build
         run: pnpm build
