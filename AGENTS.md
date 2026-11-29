@@ -4,7 +4,7 @@ SolidJS + Vite（vite-plugin-pages）の SPA（観劇予定表）。バックエ
 
 ## 必須ツール
 
-- パッケージマネージャ: **pnpm**（`pnpm-lock.yaml`, `pnpm-workspace.yaml`）。`devEngines` で pnpm 12.24.0 / node ^26.13.1 を固定。`engines` で npm/yarn 拒否。
+- パッケージマネージャ: **pnpm**（`pnpm-lock.yaml`, `pnpm-workspace.yaml`）。`devEngines` で指定。npm/yarn は拒否。
 - インストール: `pnpm install`（CI は `--no-frozen-lockfile`）
 
 ## 開発コマンド
