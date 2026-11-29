@@ -1,6 +1,6 @@
 import { Actor } from '../../../types';
-import { supabase } from '../../supabase';
+import { neon } from '../../neon';
 
 export async function fetchActors() {
-  return supabase.from('actors').select('id, name').overrideTypes<Actor[], { merge: false }>();
+  return neon.from('actors').select('id, name').overrideTypes<Actor[], { merge: false }>();
 }

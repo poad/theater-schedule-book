@@ -17,10 +17,8 @@
     "lint-fix": "oxfmt && oxlint --fix"
   },
   "dependencies": {
+    "@neon/neon-js": "^0.10.2",
     "@solidjs/web": "^2.0.4",
-    "@supabase/auth-ui-shared": "^0.1.8",
-    "@supabase/auth-ui-solid": "^0.3.8",
-    "@supabase/supabase-js": "^2.119.2",
     "solid-icons": "^2.0.0",
     "terracotta": "^2.0.0"
   },

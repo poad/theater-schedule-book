@@ -1,5 +1,5 @@
 import { useMutation } from '../../feature/mutations';
-import { SupabaseSessionContext } from '../../feature/supabase';
+import { NeonSessionContext } from '../../feature/neon';
 import { fetchTheaters, TheaterItem } from '../../feature/theater';
 import { ErrorAlert, NameInputBox as InputBox, FadeLoader } from '../../feature/ui';
 import { Theater } from '../../types';
@@ -16,7 +16,7 @@ import {
 } from 'solid-js';
 
 export default function Index() {
-  const session = useContext(SupabaseSessionContext);
+  const session = useContext(NeonSessionContext);
   const { addTheater } = useMutation();
   const [errorMessage, setErrorMessage] = createSignal<string>();
 

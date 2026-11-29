@@ -1,28 +1,35 @@
 import { SignOutButton } from '../../auth';
-import { supabase, SupabaseSessionContext } from '../../supabase';
+import { neon, NeonSessionContext, NeonSessionLoadingContext } from '../../neon';
 
 import { Show, createSignal, useContext } from 'solid-js';
 
 function Menu() {
-  const session = useContext(SupabaseSessionContext);
+  const session = useContext(NeonSessionContext);
+  const isLoading = useContext(NeonSessionLoadingContext);
   const [signInError, setSignInError] = createSignal<string>();
   const [signingIn, setSigningIn] = createSignal(false);
 
-  async function signInWithAzure() {
+  async function signInWithMicrosoft(event: Event) {
+    event.preventDefault();
     setSignInError(undefined);
     setSigningIn(true);
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'azure',
+      const { error } = await neon.auth.signInWithOAuth({
+        // Neon Auth uses Better Auth's provider id; the Supabase adapter types only list "azure".
+        provider: 'microsoft' as Parameters<typeof neon.auth.signInWithOAuth>[0]['provider'],
         options: {
           redirectTo: window.location.origin,
           scopes: 'email offline_access',
         },
       });
-      if (error) setSignInError(error.message);
+      if (error) {
+        setSignInError(error.message);
+        setSigningIn(false);
+      }
+      // 認証フロー（リダイレクト／ポップアップ）は signInWithOAuth 側で処理されるため、
+      // 成功時は signingIn を false に戻さない。ボタンが一瞬元に戻るのを防ぐ。
     } catch (error) {
       setSignInError(error instanceof Error ? error.message : String(error));
-    } finally {
       setSigningIn(false);
     }
   }
@@ -35,10 +42,10 @@ function Menu() {
           <button
             type="button"
             class="py-2 px-4 rounded-md no-underline bg-green-500 text-white text-xs hover:bg-btn-background-hover disabled:opacity-50"
-            disabled={signingIn()}
-            onClick={() => void signInWithAzure()}
+            disabled={signingIn() || isLoading()}
+            onClick={(event) => void signInWithMicrosoft(event)}
           >
-            {signingIn() ? 'Signing in…' : 'Sign in with Microsoft'}
+            {signingIn() || isLoading() ? 'Signing in…' : 'Sign in'}
           </button>
           <Show when={signInError()}>
             <p role="alert" class="mt-2 text-sm text-red-500">

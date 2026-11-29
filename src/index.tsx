@@ -1,4 +1,4 @@
-import { SupabaseSessionProvider } from './feature/supabase/';
+import { NeonSessionProvider } from './feature/neon/';
 
 import { createRouter } from '@solidjs/router';
 import { render } from '@solidjs/web';
@@ -19,11 +19,11 @@ if ((import.meta.env.DEV && !(root instanceof HTMLElement)) || !root) {
 
 render(
   () => (
-    <SupabaseSessionProvider>
+    <NeonSessionProvider>
       <Loading fallback={<div>読み込み中...</div>}>
         <Router />
       </Loading>
-    </SupabaseSessionProvider>
+    </NeonSessionProvider>
   ),
   root,
 );

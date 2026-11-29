@@ -1,6 +1,6 @@
 import { Theater } from '../../../types';
-import { supabase } from '../../supabase';
+import { neon } from '../../neon';
 
 export async function fetchTheaters() {
-  return supabase.from('theaters').select().overrideTypes<Theater[], { merge: false }>();
+  return neon.from('theaters').select().overrideTypes<Theater[], { merge: false }>();
 }

@@ -1,6 +1,6 @@
 import { fetchActors, ActorItem } from '../../feature/actor';
 import { useMutation } from '../../feature/mutations';
-import { SupabaseSessionContext } from '../../feature/supabase';
+import { NeonSessionContext } from '../../feature/neon';
 import { FadeLoader, NameInputBox as InputBox, ErrorAlert } from '../../feature/ui';
 import { Actor } from '../../types';
 
@@ -16,7 +16,7 @@ import {
 } from 'solid-js';
 
 export default function Index() {
-  const session = useContext(SupabaseSessionContext);
+  const session = useContext(NeonSessionContext);
   const actors = createMemo(() => fetchActors());
   const { addActor } = useMutation();
   const [errorMessage, setErrorMessage] = createSignal<string>();

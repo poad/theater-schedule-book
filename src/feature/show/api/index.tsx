@@ -1,5 +1,5 @@
 import { ShowTitle } from '../../../types';
-import { supabase } from '../../supabase';
+import { neon } from '../../neon';
 
 interface UseShowProps {
   futures?: {
@@ -16,7 +16,7 @@ export function useShows({ futures, month }: UseShowProps) {
   const ac = new AbortController();
 
   return async function fetchData() {
-    const select = supabase
+    const select = neon
       .from('shows')
       .select(
         'id, show_date, viewed, canceled, skipped, theaters ( name ), titles ( id, name, url )',

@@ -1,5 +1,5 @@
 import { useMutation } from '../../feature/mutations';
-import { SupabaseSessionContext } from '../../feature/supabase';
+import { NeonSessionContext } from '../../feature/neon';
 import { fetchTitles, InputBox } from '../../feature/title';
 import { FadeLoader, ErrorAlert } from '../../feature/ui';
 import { Title } from '../../types';
@@ -8,7 +8,7 @@ import { useNavigate } from '@solidjs/router';
 import { Show, createMemo, createSignal, useContext, Loading, Errored } from 'solid-js';
 
 function Main() {
-  const session = useContext(SupabaseSessionContext);
+  const session = useContext(NeonSessionContext);
 
   const titles = createMemo(() => fetchTitles());
   const { addTitle } = useMutation();
