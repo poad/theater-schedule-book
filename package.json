@@ -36,8 +36,8 @@
     "esbuild": "^0.28.2",
     "eslint-plugin-solid": "^0.20.1",
     "jsdom": "^31.0.1",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
     "postcss": "^8.5.33",
     "rimraf": "^6.1.4",
     "solid-js": "^2.0.4",
@@ -47,17 +47,17 @@
     "vite": "^8.3.8",
     "vite-plugin-pages": "^0.33.3",
     "vitest": "^5.1.1",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.167.0"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.24.0",
+      "version": "12.25.1",
       "onFail": "download"
     },
     "runtime": {
       "name": "node",
-      "version": "^26.13.1",
+      "version": "^26.14.0",
       "onFail": "download"
     }
   },
