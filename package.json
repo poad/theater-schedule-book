@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@neon/neon-js": "^0.10.2",
-    "@solidjs/web": "^2.0.4",
+    "@solidjs/web": "^2.0.5",
     "solid-icons": "^2.0.0",
     "terracotta": "^2.0.0"
   },
@@ -29,25 +29,25 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/user-event": "^14.6.13",
-    "@types/node": "^26.6.10",
+    "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
-    "autoprefixer": "^10.7.0",
+    "autoprefixer": "^10.7.1",
     "esbuild": "^0.28.2",
     "eslint-plugin-solid": "^0.20.1",
     "jsdom": "^31.0.1",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "rimraf": "^6.1.4",
-    "solid-js": "^2.0.4",
+    "solid-js": "^2.0.5",
     "tailwindcss": "^4.3.5",
     "tslib": "^2.9.1",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "vite-plugin-pages": "^0.33.3",
     "vitest": "^5.1.2",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.169.1"
   },
   "devEngines": {
     "packageManager": {
