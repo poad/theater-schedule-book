@@ -28,7 +28,7 @@
     "@solidjs/vite-plugin": "^3.0.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
-    "@testing-library/user-event": "^14.6.14",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
@@ -52,7 +52,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.29.0",
+      "version": "12.30.1",
       "onFail": "download"
     },
     "runtime": {
