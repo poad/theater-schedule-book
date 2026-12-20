@@ -33,9 +33,9 @@ minimumReleaseAgeExclude:
   - '@pnpm/exe.win32-x64@12.30.1'
   - node@26.15.0
 
-  - '@solidjs/signals@2.0.5'
-  - '@solidjs/web@2.0.5'
-  - solid-js@2.0.5
+  - '@solidjs/signals@2.0.6'
+  - '@solidjs/web@2.0.6'
+  - solid-js@2.0.6
   - minimatch@11.0.10
   - '@rolldown/binding-android-arm-eabi@1.5.0'
   - '@rolldown/binding-android-arm64@1.5.0'
